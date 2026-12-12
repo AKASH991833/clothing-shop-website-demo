@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en" style="color-scheme: light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Vastraa Studio — Sarees &amp; Wedding Wear (Demo Site)</title>
+<meta name="description" content="Demo website for a saree and wedding wear shop. Sample content for demonstration only.">
+<meta name="theme-color" content="#ffffff">
+<style>
+  :root{
+    --ink:#0d1b3e;
+    --ink-soft:#33405c;
+    --muted:#63708c;
+    --accent:#a3123f;
+    --accent-ink:#8c0f36;
+    --accent-soft:#fdf1f4;
+    --line:#e7e9f0;
+    --soft:#f7f8fb;
+    --white:#fff;
+    --radius:14px;
+    --shadow:0 1px 2px rgba(13,27,62,.04), 0 12px 32px -12px rgba(13,27,62,.18);
+    --font:-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:var(--white);color:var(--ink)}
+  body{font-family:var(--font);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+  img,svg{max-width:100%;display:block}
+  a{color:inherit;text-decoration:none}
+  h1,h2,h3,h4{margin:0;line-height:1.15;letter-spacing:-.02em;font-weight:700}
+  p{margin:0}
+  .wrap{width:100%;max-width:1120px;margin:0 auto;padding:0 20px}
+  .eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:700}
+  .muted{color:var(--muted)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 20px;border-radius:11px;font-weight:650;font-size:15px;border:1px solid transparent;cursor:pointer;transition:transform .12s ease, background .15s ease, border-color .15s ease}
+  .btn:active{transform:scale(.985)}
+  .btn-primary{background:var(--accent);color:#fff}
+  .btn-primary:hover{background:var(--accent-ink)}
+  .btn-ghost{background:#fff;border-color:var(--line);color:var(--ink)}
+  .btn-ghost:hover{border-color:#cfd4e0}
+  .btn-wa{background:#0f7a3d;color:#fff}
+  .btn-wa:hover{background:#0c6633}
+
+  /* demo strip */
+  .demo-strip{background:var(--ink);color:#fff;font-size:12.5px;letter-spacing:.01em}
+  .demo-strip .wrap{display:flex;align-items:center;gap:10px;min-height:34px;justify-content:center;text-align:center;flex-wrap:wrap}
+  .demo-strip b{font-weight:700;letter-spacing:.12em;font-size:11px;text-transform:uppercase;background:rgba(255,255,255,.14);padding:3px 8px;border-radius:5px}
+  .demo-strip span{opacity:.85}
+
+  /* header */
+  header.site{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.94);backdrop-filter:saturate(180%) blur(10px);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;gap:14px;min-height:66px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:750;letter-spacing:-.015em;font-size:18px}
+  .mark{width:34px;height:34px;border-radius:9px;border:1.5px solid var(--accent);display:grid;place-items:center;color:var(--accent);font-size:13px;font-weight:800;letter-spacing:.02em;flex:0 0 auto}
+  .nav-links{display:none;gap:26px;margin-left:auto;font-size:14.5px;font-weight:550;color:var(--ink-soft)}
+  .nav-links a:hover{color:var(--accent)}
+  .nav-cta{margin-left:auto;display:flex;gap:8px;align-items:center}
+  .nav-cta .btn{min-height:40px;padding:0 14px;font-size:14px;border-radius:10px}
+  .nav-links + .nav-cta{margin-left:0}
+
+  /* hero */
+  .hero{padding:34px 0 8px}
+  .hero-grid{display:grid;gap:26px;align-items:center}
+  .hero h1{font-size:clamp(29px,7.6vw,46px);letter-spacing:-.03em;margin:12px 0 0}
+  .hero .sub{margin-top:14px;font-size:16.5px;color:var(--ink-soft);max-width:46ch}
+  .hero-actions{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap}
+  .hero-actions .btn{flex:0 0 auto;white-space:nowrap;padding:0 17px}
+  .trust{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}
+  .trust div{font-size:12px;color:var(--muted);line-height:1.35}
+  .trust b{display:block;color:var(--ink);font-size:14px;letter-spacing:-.01em;margin-bottom:2px}
+
+  .hero-art{position:relative;border-radius:18px;background:linear-gradient(180deg,#fbfbfd,#f2f4f9);border:1px solid var(--line);padding:16px;overflow:hidden}
+  .hero-art .stack{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .hero-art .stack .big{grid-column:span 2}
+  .art-card{border-radius:11px;overflow:hidden;box-shadow:var(--shadow);background:#fff}
+  .art-card svg{width:100%;height:auto;display:block}
+  .hero-badge{position:absolute;top:26px;right:26px;background:rgba(255,255,255,.96);border:1px solid var(--line);border-radius:10px;padding:7px 11px;font-size:12px;font-weight:650;box-shadow:var(--shadow)}
+
+  /* section shell */
+  section{padding:52px 0}
+  .sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:22px;flex-wrap:wrap}
+  .sec-head h2{font-size:clamp(23px,5.4vw,32px);letter-spacing:-.025em;margin-top:8px}
+  .sec-head p{color:var(--muted);font-size:14.5px;margin-top:6px;max-width:52ch}
+
+  /* products */
+  .grid-products{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+  .card{border:1px solid var(--line);border-radius:var(--radius);background:#fff;overflow:hidden;display:flex;flex-direction:column;transition:box-shadow .18s ease, transform .18s ease}
+  .card:hover{box-shadow:var(--shadow);transform:translateY(-2px)}
+  .card .thumb{position:relative;background:#f4f5f9}
+  .card .thumb svg{width:100%;height:auto}
+  .tag{position:absolute;top:10px;left:10px;background:rgba(255,255,255,.94);border-radius:999px;padding:4px 9px;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--ink)}
+  .card .body{padding:12px 13px 14px;display:flex;flex-direction:column;gap:4px;flex:1}
+  .card h3{font-size:15px;letter-spacing:-.01em;min-height:2.3em}
+  .card .fab{font-size:12.5px;color:var(--muted)}
+  .price{font-weight:750;font-size:15px;margin-top:2px}
+  .price small{font-weight:500;color:var(--muted);font-size:12px}
+  .card .btn{margin-top:auto;min-height:40px;font-size:13px;border-radius:9px;padding:0 10px;white-space:nowrap;letter-spacing:-.01em}
+
+  /* perks */
+  .perks{background:var(--soft);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:36px 0}
+  .perks .row{display:grid;gap:18px;grid-template-columns:1fr}
+  .perk{display:flex;gap:12px;align-items:flex-start}
+  .perk .ic{width:36px;height:36px;border-radius:10px;background:#fff;border:1px solid var(--line);display:grid;place-items:center;flex:0 0 auto;color:var(--accent)}
+  .perk h3{font-size:15px}
+  .perk p{font-size:13.5px;color:var(--muted);margin-top:2px}
+
+  /* gallery */
+  .gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+  .gallery figure{margin:0;border-radius:12px;overflow:hidden;border:1px solid var(--line);position:relative}
+  .gallery svg{width:100%;height:auto;display:block}
+  .gallery figcaption{position:absolute;left:0;right:0;bottom:0;padding:9px 11px;font-size:11.5px;font-weight:600;color:#fff;background:linear-gradient(180deg,transparent,rgba(9,17,36,.72))}
+
+  /* visit */
+  .visit{display:grid;gap:20px}
+  .panel{border:1px solid var(--line);border-radius:var(--radius);background:#fff;overflow:hidden}
+  .map{width:100%;height:260px;border:0;display:block;filter:saturate(1.02)}
+  .panel .pad{padding:20px}
+  .kv{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px dashed var(--line);font-size:14px}
+  .kv:last-child{border-bottom:0}
+  .kv span:first-child{color:var(--muted)}
+  .kv span:last-child{font-weight:600;text-align:right}
+  .note{font-size:12px;color:var(--muted);margin-top:10px}
+  .visit-actions{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+  .visit-actions .btn{flex:1 1 140px}
+
+  /* footer */
+  footer.site{border-top:1px solid var(--line);padding:30px 0 96px;background:#fff}
+  .foot{display:flex;gap:14px;justify-content:space-between;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+  .foot a:hover{color:var(--accent)}
+  .demo-note{margin-top:14px;font-size:12px;color:var(--muted);border:1px dashed var(--line);border-radius:10px;padding:10px 12px;background:var(--soft)}
+
+  /* mobile sticky bar */
+  .mobile-bar{position:fixed;left:0;right:0;bottom:0;z-index:60;display:flex;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.96);backdrop-filter:blur(10px);border-top:1px solid var(--line)}
+  .mobile-bar .btn{flex:1;min-height:46px;font-size:14.5px}
+
+  @media (min-width:720px){
+    .grid-products{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+    .gallery{grid-template-columns:repeat(3,1fr);gap:12px}
+    .perks .row{grid-template-columns:repeat(3,1fr);gap:26px}
+    .visit{grid-template-columns:1.15fr .85fr;align-items:start}
+    .map{height:100%;min-height:360px}
+    .hero{padding:56px 0 16px}
+    .hero-grid{grid-template-columns:1.05fr .95fr;gap:40px}
+    .hero-actions .btn{flex:0 0 auto}
+  }
+  @media (min-width:900px){
+    .nav-links{display:flex}
+    .mobile-bar{display:none}
+    footer.site{padding-bottom:34px}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+
+<div class="demo-strip">
+  <div class="wrap"><b>Demo</b><span>Sample website. Names, prices and photos are placeholders.</span></div>
+</div>
+
+<header class="site">
+  <div class="wrap nav">
+    <div class="brand"><span class="mark">VS</span> Vastraa Studio</div>
+    <nav class="nav-links">
+      <a href="#collection">Collection</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#visit">Visit us</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="btn btn-ghost" href="tel:+919918331262">Call</a>
+      <a class="btn btn-primary" href="#" data-wa="general">WhatsApp</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="eyebrow">Handloom &amp; Wedding Wear</div>
+        <h1>Sarees picked by hand, for the days that matter.</h1>
+        <p class="sub">Silk, georgette and handloom cotton for weddings, festivals and everyday wear. Wedding outfits also on rent. Walk in, or ask us on WhatsApp and we will send photos of what just arrived.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#collection">Browse collection</a>
+          <a class="btn btn-ghost" href="#" data-wa="general">Ask on WhatsApp</a>
+        </div>
+        <div class="trust">
+          <div><b>Since 1998</b> Family-run shop</div>
+          <div><b>400+ sarees</b> In store every week</div>
+          <div><b>Rentals</b> Wedding wear on rent</div>
+        </div>
+      </div>
+      <div class="hero-art">
+        <div class="stack">
+          <div class="art-card big" id="heroArtMain"></div>
+          <div class="art-card" id="heroArtA"></div>
+          <div class="art-card" id="heroArtB"></div>
+        </div>
+        <div class="hero-badge">New arrivals this week</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="collection">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="eyebrow">Collection</div>
+          <h2>What is on the shelves</h2>
+          <p>Six picks from this week's stock. Tap any item to ask about colour, blouse stitching or the price on WhatsApp.</p>
+        </div>
+      </div>
+      <div class="grid-products" id="productGrid"></div>
+    </div>
+  </section>
+
+  <div class="perks">
+    <div class="wrap">
+      <div class="row">
+        <div class="perk">
+          <span class="ic" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+          <div><h3>Blouse stitching in shop</h3><p>Measure once, collect in three days. Falls and pico done free with every saree.</p></div>
+        </div>
+        <div class="perk">
+          <span class="ic" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M8 4v16"/></svg></span>
+          <div><h3>Wedding wear on rent</h3><p>Sherwani, lehenga and heavy silk for the family, with fitting and dry cleaning included.</p></div>
+        </div>
+        <div class="perk">
+          <span class="ic" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 8.9 8.9 0 0 1-3.9-.9L3 21l1.9-4.1A8.4 8.4 0 0 1 12 3.1a8.4 8.4 0 0 1 9 8.4Z"/></svg></span>
+          <div><h3>Photos on WhatsApp</h3><p>Tell us the occasion and budget. We send real photos and a video of the piece before you come.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section id="gallery">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="eyebrow">Gallery</div>
+          <h2>Straight from the shop floor</h2>
+          <p>Fabrics and borders photographed under daylight, so the colour you see is the colour you get.</p>
+        </div>
+      </div>
+      <div class="gallery" id="galleryGrid"></div>
+    </div>
+  </section>
+
+  <section id="visit">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="eyebrow">Visit us</div>
+          <h2>Shop timings and address</h2>
+          <p>Five minutes from the bus stand, with parking in front of the shop.</p>
+        </div>
+      </div>
+      <div class="visit">
+        <div class="panel">
+          <iframe class="map" title="Map of shop location (sample address)" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+            src="https://www.google.com/maps?q=Sarai%20Mir%20Road%2C%20Sikraur%20Sahbari%2C%20Azamgarh%2C%20Uttar%20Pradesh%20223226&output=embed"></iframe>
+        </div>
+        <div class="panel">
+          <div class="pad">
+            <h3 style="font-size:17px">Vastraa Studio</h3>
+            <p class="muted" style="font-size:14px;margin-top:6px">Sarai Mir Road, near the bus stand,<br>Sikraur Sahbari, Azamgarh, UP 223226</p>
+            <div style="margin-top:16px">
+              <div class="kv"><span>Monday to Saturday</span><span>10:00 am – 8:30 pm</span></div>
+              <div class="kv"><span>Sunday</span><span>11:00 am – 7:00 pm</span></div>
+              <div class="kv"><span>Stitching counter</span><span>Closes 7:00 pm</span></div>
+              <div class="kv"><span>Phone</span><span>+91 99183 31262</span></div>
+            </div>
+            <div class="visit-actions">
+              <a class="btn btn-primary" href="tel:+919918331262">Call now</a>
+              <a class="btn btn-wa" href="#" data-wa="visit">WhatsApp us</a>
+            </div>
+            <p class="note">Address is a sample for this demo. On a real shop site it is replaced with the shop's own address and Google listing. <a href="https://www.google.com/maps/search/?api=1&amp;query=Azamgarh%2C+Uttar+Pradesh+223226" target="_blank" rel="noopener" style="color:var(--accent);font-weight:600">Open in Google Maps</a></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot">
+      <div>© <span id="yr">2026</span> Vastraa Studio (demo)</div>
+      <div><a href="#collection">Collection</a> · <a href="#gallery">Gallery</a> · <a href="#visit">Visit</a></div>
+    </div>
+    <p class="demo-note">This is a demo website to show what a shop site looks like. The shop name, prices, timings and address are sample content, not a real business.</p>
+  </div>
+</footer>
+
+<div class="mobile-bar">
+  <a class="btn btn-ghost" href="tel:+919918331262">Call now</a>
+  <a class="btn btn-wa" href="#" data-wa="general">WhatsApp</a>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var PHONE = "919918331262";
+
+  var products = [
+    {name:"Kanjivaram Pure Silk", fabric:"Bridal red, cream zari border", price:12999, tag:"Bridal", pal:["#7d0f26","#b3183c","#f0dfc4","#d9b26a"]},
+    {name:"Banarasi Silk", fabric:"Teal with ivory buti work", price:8499, tag:"Silk", pal:["#0d4a4a","#137a75","#f4efe2","#cfa76a"]},
+    {name:"Georgette Party Saree", fabric:"Blush pink, sequin edge", price:2999, tag:"Party", pal:["#b96b7f","#e0a3b4","#fdf6f7","#c9a2ab"]},
+    {name:"Chanderi Cotton Silk", fabric:"Sage green, hand block print", price:3499, tag:"Daily", pal:["#4c6b52","#7f9d7c","#f2f4e9","#b6c3a5"]},
+    {name:"Handloom Cotton", fabric:"Indigo, temple border", price:1299, tag:"Daily", pal:["#1e2f57","#3a5390","#eef1f7","#9aa8c4"]},
+    {name:"Organza Designer", fabric:"Lilac, hand embroidery", price:4999, tag:"New", pal:["#5b3d7a","#8b6bab","#f7f2fb","#c3a8d6"]}
+  ];
+
+  function svgSwatch(pal, id, ratio){
+    // ratio: 1.25 portrait, 1 square
+    var w = 400, h = Math.round(400*ratio);
+    var d = "d" + id;
+    var border = Math.round(h*0.14);
+    var motif = "";
+    for (var i=0;i<5;i++){
+      var cy = 60 + i*Math.round((h-140)/5);
+      motif += '<circle cx="'+(52+ (i%2?10:0))+'" cy="'+cy+'" r="7" fill="'+pal[3]+'" opacity=".35"/>';
+      motif += '<circle cx="'+(348-(i%2?10:0))+'" cy="'+cy+'" r="7" fill="'+pal[3]+'" opacity=".35"/>';
+    }
+    var folds = "";
+    for (var f=0; f<7; f++){
+      var x = 20 + f*58;
+      folds += '<rect x="'+x+'" y="0" width="26" height="'+h+'" fill="url(#'+d+'fold)" opacity="'+(f%2?0.5:0.9)+'"/>';
+    }
+    return '<svg viewBox="0 0 '+w+' '+h+'" role="img" aria-label="Fabric sample">'
+      + '<defs>'
+      + '<linearGradient id="'+d+'g" x1="0" y1="0" x2="0.35" y2="1">'
+      +   '<stop offset="0" stop-color="'+pal[1]+'"/><stop offset="1" stop-color="'+pal[0]+'"/></linearGradient>'
+      + '<linearGradient id="'+d+'fold" x1="0" y1="0" x2="1" y2="0">'
+      +   '<stop offset="0" stop-color="#000" stop-opacity=".16"/><stop offset=".5" stop-color="#fff" stop-opacity=".10"/><stop offset="1" stop-color="#000" stop-opacity=".14"/></linearGradient>'
+      + '<pattern id="'+d+'p" width="34" height="34" patternUnits="userSpaceOnUse">'
+      +   '<circle cx="9" cy="9" r="2.1" fill="'+pal[3]+'" opacity=".5"/>'
+      +   '<circle cx="26" cy="26" r="2.1" fill="'+pal[3]+'" opacity=".5"/>'
+      +   '<path d="M17 4v6M14 7h6" stroke="'+pal[3]+'" stroke-width="1.2" opacity=".35"/></pattern>'
+      + '</defs>'
+      + '<rect width="'+w+'" height="'+h+'" fill="url(#'+d+'g)"/>'
+      + '<rect width="'+w+'" height="'+h+'" fill="url(#'+d+'p)"/>'
+      + folds
+      + motif
+      + '<rect x="0" y="'+(h-border)+'" width="'+w+'" height="'+border+'" fill="'+pal[2]+'"/>'
+      + '<rect x="0" y="'+(h-border)+'" width="'+w+'" height="3" fill="'+pal[3]+'" opacity=".9"/>'
+      + '<rect x="0" y="'+(h-border+9)+'" width="'+w+'" height="2" fill="'+pal[3]+'" opacity=".45"/>'
+      + '<rect x="0" y="'+(h-6)+'" width="'+w+'" height="6" fill="'+pal[3]+'" opacity=".8"/>'
+      + '<rect x="0" y="0" width="'+w+'" height="18" fill="'+pal[2]+'" opacity=".95"/>'
+      + '<rect x="0" y="18" width="'+w+'" height="2" fill="'+pal[3]+'" opacity=".5"/>'
+      + '</svg>';
+  }
+
+  function waLink(msg){
+    return "https://wa.me/" + PHONE + "?text=" + encodeURIComponent(msg);
+  }
+
+  var grid = document.getElementById("productGrid");
+  var html = "";
+  products.forEach(function(p, i){
+    var msg = "Hello, I saw your demo website. I want to ask about: " + p.name + " (" + p.fabric + "). Please send photos and the price.";
+    html += '<article class="card">'
+      + '<div class="thumb">' + svgSwatch(p.pal, i, 1.25)
+      +   '<span class="tag">' + p.tag + '</span></div>'
+      + '<div class="body">'
+      +   '<h3>' + p.name + '</h3>'
+      +   '<p class="fab">' + p.fabric + '</p>'
+      +   '<p class="price">₹' + p.price.toLocaleString("en-IN") + ' <small>onwards</small></p>'
+      +   '<a class="btn btn-wa" href="' + waLink(msg) + '" target="_blank" rel="noopener">Ask on WhatsApp</a>'
+      + '</div></article>';
+  });
+  grid.innerHTML = html;
+
+  // hero art
+  document.getElementById("heroArtMain").innerHTML = svgSwatch(["#7d0f26","#b3183c","#f0dfc4","#d9b26a"], 90, 0.72);
+  document.getElementById("heroArtA").innerHTML = svgSwatch(["#0d4a4a","#137a75","#f4efe2","#cfa76a"], 91, 1.0);
+  document.getElementById("heroArtB").innerHTML = svgSwatch(["#5b3d7a","#8b6bab","#f7f2fb","#c3a8d6"], 92, 1.0);
+
+  // gallery
+  var gal = [
+    {p:["#7d0f26","#b3183c","#f0dfc4","#d9b26a"], c:"Kanjivaram border"},
+    {p:["#1e2f57","#3a5390","#eef1f7","#9aa8c4"], c:"Indigo handloom"},
+    {p:["#0d4a4a","#137a75","#f4efe2","#cfa76a"], c:"Banarasi buti"},
+    {p:["#b96b7f","#e0a3b4","#fdf6f7","#c9a2ab"], c:"Sequin georgette"},
+    {p:["#4c6b52","#7f9d7c","#f2f4e9","#b6c3a5"], c:"Block print cotton"},
+    {p:["#5b3d7a","#8b6bab","#f7f2fb","#c3a8d6"], c:"Organza embroidery"}
+  ];
+  var gh = "";
+  gal.forEach(function(g, i){
+    gh += '<figure>' + svgSwatch(g.p, 200+i, 1.0) + '<figcaption>' + g.c + '</figcaption></figure>';
+  });
+  document.getElementById("galleryGrid").innerHTML = gh;
+
+  // whatsapp links
+  var msgs = {
+    general: "Hello, I found your shop website. Please send me photos of the latest sarees and the price range.",
+    visit: "Hello, I want to visit the shop. Please confirm the timings and the address."
+  };
+  document.querySelectorAll('[data-wa]').forEach(function(a){
+    a.href = waLink(msgs[a.getAttribute("data-wa")] || msgs.general);
+    a.target = "_blank";
+    a.rel = "noopener";
+  });
+
+  document.getElementById("yr").textContent = new Date().getFullYear();
+})();
+</script>
+</body>
+</html>
